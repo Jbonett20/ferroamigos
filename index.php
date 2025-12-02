@@ -26,13 +26,13 @@ session_start();
     <link rel="stylesheet" href="css/iconos.css">
    
 
-  <body class="sidebar-mini">
+  <body class="sidebar-mini <?php echo !isset($_SESSION['nombre_usuario']) ? 'login-page' : ''; ?>">
   <div class="loader"></div>
 
      <?php
           if (isset($_SESSION['nombre_usuario'])) {
           ?>
-    <div class="wrapper ">
+    <div class="wrapper">
       
       <div class="sidebar" data-color="rose" data-background-color="black" data-image="img/sidebar-1.jpg">
         
@@ -223,18 +223,13 @@ session_start();
           </div>
         </nav>
        
-        <?php 
-      }
-         ?>
         <div class="content">
           
           
             <div class="container-fluid">
               
               <div class="row" ng-view>
-                <?php
-                include('views/login.php');
-                ?>
+                
               </div>
               
             </div>
@@ -242,6 +237,17 @@ session_start();
           
           
         </div>
+      </div>
+    </div>
+         <?php
+          } else {
+          ?>
+        <div class="login-wrapper">
+          <div ng-view></div>
+        </div>
+         <?php
+          }
+          ?>
          <?php
           if (isset($_SESSION['nombre_usuario'])) {
           ?>

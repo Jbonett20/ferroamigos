@@ -89,15 +89,9 @@ app.factory('loginService', function($window, $http, $location, sessionService){
                 }
                 else
                 {
-                 location.reload(true);
                   sessionService.set('user', uid);
-                  $location.path('/facturar');
-                
-                  $window.location.href = 'http://localhost/app0/#/facturar';
-                  location.reload(true);
-                  // sessionService.set('user', uid);
-                  // $location.path('/home');
-                  //  location.reload(true);
+                  $window.location.href = '#/facturar';
+                  $window.location.reload();
                 }
                
               
