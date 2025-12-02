@@ -32,24 +32,22 @@
                         <table class="table table-hover table-striped" id="tablaInventarioGeneralPrincipal">
                             <thead>
                                 <tr class="t-completa">
-                                    <th style="width: 120px;">Cod.Producto</th>
+                                    <th style="width: 200px;">Cod.Producto</th>
                                     <th style="min-width: 250px;">Nombre</th>
                                     <th class="text-center" style="width: 80px;">Caja</th>
                                     <th class="text-center" style="width: 80px;">Und</th>
-                                    <th class="text-center" style="width: 80px;">Dif U</th> 
-                                    <th class="text-center" style="width: 80px;">Dif F</th>
-                                    <th class="text-right" style="width: 120px;">Valor</th>
-                                    <th class="text-right" style="width: 120px;">Venta</th>
-                                    <th class="text-right" style="width: 120px;">Valor U</th>
+                                    <th class="text-right" style="width: 140px;">Valor</th>
+                                    <th class="text-right" style="width: 140px;">Venta</th>
+                                    <th class="text-right" style="width: 140px;">Valor U</th>
                                     <th class="text-center" style="width: 100px;">Opciones</th>
                                 </tr>
                             </thead>
                             <tbody class="tbl-normal tbl-fixed">
                                 <tr ng-repeat="listadoInventario in filterInventario = (listadodetodos_inventariioList | filter : filtroInventarioList) | limitTo:100:100*(pagelistadodetodos_inventariioList-1)" ng-class="{'table-danger': listadoInventario.stockMinimo==listadoInventario.Unidad}">
                                     <td style="width: 120px;">
-                                        <div align="center">{{listadoInventario.codigo_barras}}</div>
+                                        <!-- <div align="center">{{listadoInventario.codigo_barras}}</div>
                                         <div align="center">{{listadoInventario.codigo_barrasUno}}</div>
-                                        <div align="center">{{listadoInventario.codigo_barrasDos}}</div>
+                                        <div align="center">{{listadoInventario.codigo_barrasDos}}</div> -->
                                         <div align="center">{{listadoInventario.codigo_producto}}</div>
                                     </td>
                                     <td style="min-width: 250px;">{{listadoInventario.descripcion}} {{listadoInventario.presentacion}}</td>
@@ -65,19 +63,13 @@
                                             <input type="text" name="cantidadF" ng-keypress="ajusteInventario(e,listadoInventario.Unidad,listadoInventario.stock,listadoInventario.id_inventario,listadoInventario.fraccion)" class="form-control input-sm" ng-if="listadoInventario.fraccion!=0" ng-model="listadoInventario.stock">
                                         </div>
                                     </td>
-                                    <td class="text-center" style="width: 80px;">
-                                        <div align="center"> {{listadoInventario.diferenciaU}} </div>
-                                    </td>
-                                    <td class="text-center" style="width: 80px;">
-                                        <div ng-if="listadoInventario.fraccion!=0" align="center">{{listadoInventario.diferenciaF}} </div>
-                                    </td>
-                                    <td class="text-right" style="width: 120px;">$
+                                    <td class="text-right" style="width: 140px;">$
                                         {{listadoInventario.valor | number:0}}
                                     </td>
-                                    <td class="text-right" style="width: 120px;">$
+                                    <td class="text-right" style="width: 140px;">$
                                         {{listadoInventario.valor_venta | number:0}}
                                     </td>
-                                    <td class="text-right" style="width: 120px;">$
+                                    <td class="text-right" style="width: 140px;">$
                                         {{listadoInventario.valor_unidad | number:0}}
                                     </td>
                                     <td class="text-center" style="width: 100px;"><button class="btn btn-warning btn-just-icon" tooltip-placement="bottom" uib-tooltip="Editar" data-toggle="modal" data-target="#ModalActualizarProducto" ng-click="verProducto(listadoInventario.id_producto,listadoInventario.codigo_producto,listadoInventario.codigo_barras,listadoInventario.codigo_barrasUno,listadoInventario.codigo_barrasDos,listadoInventario.descripcion,listadoInventario.presentacion,listadoInventario.marca,listadoInventario.id_proveedor,listadoInventario.id_categoria,listadoInventario.id_iva,listadoInventario.id_seccion,listadoInventario.unidadCerrada,listadoInventario.fraccion,listadoInventario.valor,listadoInventario.valor_venta,listadoInventario.valor_unidad,listadoInventario.stockMinimo,listadoInventario.rentabilidad,actualizarProducto)"><i class="material-icons">create</i></button>
@@ -86,7 +78,7 @@
                             </tbody>
                             <tfoot>
                                 <tr class="table-info">
-                                    <th colspan="10" class="text-right"></th>
+                                    <th colspan="8" class="text-right"></th>
                                 </tr>
                             </tfoot>
                         </table>
