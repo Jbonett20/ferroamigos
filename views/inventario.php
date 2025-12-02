@@ -9,12 +9,8 @@
             <i class="material-icons">list_alt</i>Inventario General
         </uib-tab-heading>
         <div class="row">
-            <div class="card ">
+            <div class="card">
                 <div class="card-header card-header-rose card-header-icon">
-                    <!-- <div class="card-icon">
-				<i class="material-icons">assignment</i>
-			</div>
-			<h3 class="card-title">Inventario</h3> -->
                     <div class="row head-buscador">
                         <div class="col-md-6">
                             <div class="container-3">
@@ -33,35 +29,35 @@
                 </div>
                 <div class="card-body card-b-l">
                     <div class="table-responsive">
-                        <table class="table table-hover">
+                        <table class="table table-hover table-striped" id="tablaInventarioGeneralPrincipal">
                             <thead>
                                 <tr class="t-completa">
-                                    <th>Cod.Producto</th>
-                                    <th>Nombre</th>
-                                    <th style="width:20px;">Caja</th>
-                                    <th style="width:20px;">Und</th>
-                                <th style="width:80px;">Dif U</th> 
-                                    <th style="width:80px;">Dif F</th>
-                                    <th>Valor </th>
-                                    <th>Venta </th>
-                                    <th>Valor U</th>
-                                    <th>Opciones</th>
+                                    <th style="width: 120px;">Cod.Producto</th>
+                                    <th style="min-width: 250px;">Nombre</th>
+                                    <th class="text-center" style="width: 80px;">Caja</th>
+                                    <th class="text-center" style="width: 80px;">Und</th>
+                                    <th class="text-center" style="width: 80px;">Dif U</th> 
+                                    <th class="text-center" style="width: 80px;">Dif F</th>
+                                    <th class="text-right" style="width: 120px;">Valor</th>
+                                    <th class="text-right" style="width: 120px;">Venta</th>
+                                    <th class="text-right" style="width: 120px;">Valor U</th>
+                                    <th class="text-center" style="width: 100px;">Opciones</th>
                                 </tr>
                             </thead>
                             <tbody class="tbl-normal tbl-fixed">
                                 <tr ng-repeat="listadoInventario in filterInventario = (listadodetodos_inventariioList | filter : filtroInventarioList) | limitTo:100:100*(pagelistadodetodos_inventariioList-1)" ng-class="{'table-danger': listadoInventario.stockMinimo==listadoInventario.Unidad}">
-                                    <td>
+                                    <td style="width: 120px;">
                                         <div align="center">{{listadoInventario.codigo_barras}}</div>
                                         <div align="center">{{listadoInventario.codigo_barrasUno}}</div>
                                         <div align="center">{{listadoInventario.codigo_barrasDos}}</div>
                                         <div align="center">{{listadoInventario.codigo_producto}}</div>
                                     </td>
-                                    <td>{{listadoInventario.descripcion}} {{listadoInventario.presentacion}}</td>
-                                    <td class="und" style="width:20px;">
+                                    <td style="min-width: 250px;">{{listadoInventario.descripcion}} {{listadoInventario.presentacion}}</td>
+                                    <td class="und text-center" style="width: 80px;">
                                         <div align="center">
                                             <input type="text" name="cantidadF" class="form-control input-sm" ng-keypress="ajusteInventario(e,listadoInventario.Unidad,listadoInventario.stock,listadoInventario.id_inventario,listadoInventario.fraccion)" ng-model="listadoInventario.Unidad" ng-if="listadoInventario.fraccion!=0"></div>
                                     </td>
-                                    <td class="frac" style="width:20px;">
+                                    <td class="frac text-center" style="width: 80px;">
                                         <div align="center">
                                             <input type="text" name="cantidadF" class="form-control input-sm" ng-keypress="ajusteInventario(e,listadoInventario.Unidad,listadoInventario.stock,listadoInventario.id_inventario,listadoInventario.fraccion)" ng-model="listadoInventario.Unidad" ng-if="listadoInventario.fraccion==0">
                                         </div>
@@ -69,25 +65,30 @@
                                             <input type="text" name="cantidadF" ng-keypress="ajusteInventario(e,listadoInventario.Unidad,listadoInventario.stock,listadoInventario.id_inventario,listadoInventario.fraccion)" class="form-control input-sm" ng-if="listadoInventario.fraccion!=0" ng-model="listadoInventario.stock">
                                         </div>
                                     </td>
-                                    <td style="width:80px;">
+                                    <td class="text-center" style="width: 80px;">
                                         <div align="center"> {{listadoInventario.diferenciaU}} </div>
                                     </td>
-                                    <td style="width:80px;">
+                                    <td class="text-center" style="width: 80px;">
                                         <div ng-if="listadoInventario.fraccion!=0" align="center">{{listadoInventario.diferenciaF}} </div>
                                     </td>
-                                    <td>$
+                                    <td class="text-right" style="width: 120px;">$
                                         {{listadoInventario.valor | number:0}}
                                     </td>
-                                    <td>$
+                                    <td class="text-right" style="width: 120px;">$
                                         {{listadoInventario.valor_venta | number:0}}
                                     </td>
-                                    <td>$
+                                    <td class="text-right" style="width: 120px;">$
                                         {{listadoInventario.valor_unidad | number:0}}
                                     </td>
-                                    <td><button class="btn btn-warning  btn-just-icon" tooltip-placement="bottom" uib-tooltip="Editar" data-toggle="modal" data-target="#ModalActualizarProducto" ng-click="verProducto(listadoInventario.id_producto,listadoInventario.codigo_producto,listadoInventario.codigo_barras,listadoInventario.codigo_barrasUno,listadoInventario.codigo_barrasDos,listadoInventario.descripcion,listadoInventario.presentacion,listadoInventario.marca,listadoInventario.id_proveedor,listadoInventario.id_categoria,listadoInventario.id_iva,listadoInventario.id_seccion,listadoInventario.unidadCerrada,listadoInventario.fraccion,listadoInventario.valor,listadoInventario.valor_venta,listadoInventario.valor_unidad,listadoInventario.stockMinimo,listadoInventario.rentabilidad,actualizarProducto)"><i class="material-icons">create</i></button>
+                                    <td class="text-center" style="width: 100px;"><button class="btn btn-warning btn-just-icon" tooltip-placement="bottom" uib-tooltip="Editar" data-toggle="modal" data-target="#ModalActualizarProducto" ng-click="verProducto(listadoInventario.id_producto,listadoInventario.codigo_producto,listadoInventario.codigo_barras,listadoInventario.codigo_barrasUno,listadoInventario.codigo_barrasDos,listadoInventario.descripcion,listadoInventario.presentacion,listadoInventario.marca,listadoInventario.id_proveedor,listadoInventario.id_categoria,listadoInventario.id_iva,listadoInventario.id_seccion,listadoInventario.unidadCerrada,listadoInventario.fraccion,listadoInventario.valor,listadoInventario.valor_venta,listadoInventario.valor_unidad,listadoInventario.stockMinimo,listadoInventario.rentabilidad,actualizarProducto)"><i class="material-icons">create</i></button>
                                     </td>
                                 </tr>
                             </tbody>
+                            <tfoot>
+                                <tr class="table-info">
+                                    <th colspan="10" class="text-right"></th>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>
                 </div>
@@ -682,6 +683,83 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </uib-tab>
+    <uib-tab index="6">
+        <uib-tab-heading>
+            <i class="material-icons">list_alt</i>Inventario por Productos General
+        </uib-tab-heading>
+        <div class="row">
+            <div class="card">
+                <div class="card-header card-header-rose card-header-icon">
+                    <div class="row head-buscador">
+                        <div class="col-md-4">
+                            <div class="container-3">
+                                <span class="icon"><i class="material-icons">search</i></span>
+                                <input type="search" placeholder="Buscar producto..." id="searchGeneral" ng-model="filtroInventarioGeneral" autofocus autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-control" ng-model="itemsPorPagina" ng-change="cambiarItemsPorPagina()">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                                <option value="200">200</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-success" ng-click="exportarExcel()" title="Exportar a Excel">
+                                <i class="material-icons">description</i> Excel
+                            </button>
+                        </div>
+                        <div class="col-md-3 paginacion">
+                            <uib-pagination class="pagination-mod" total-items="filterInventarioGeneral.length" max-size="5" boundary-links="true" ng-model="pageInventarioGeneral" ng-change="cargarPaginaInventarioGeneral()" previous-text="&lsaquo;" next-text="&rsaquo;" items-per-page="itemsPorPagina"></uib-pagination>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body card-b-l">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped" id="tablaInventarioGeneral">
+                            <thead>
+                                <tr class="t-completa">
+                                    <th>Código</th>
+                                    <th>Descripción</th>
+                                    <th class="text-center">Unidad</th>
+                                    <th class="text-center">Stock</th>
+                                    <th class="text-right">Valor</th>
+                                    <th class="text-right">Valor Venta</th>
+                                    <th class="text-right">Valor Unidad</th>
+                                    <th class="text-right">Total Inventario</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in filterInventarioGeneral = (inventarioGeneralList | filter : filtroInventarioGeneral) | limitTo:itemsPorPagina:itemsPorPagina*(pageInventarioGeneral-1)">
+                                    <td>{{item.codigo_producto}}</td>
+                                    <td>{{item.descripcion}}</td>
+                                    <td class="text-center">{{item.Unidad}}</td>
+                                    <td class="text-center">{{item.stock}}</td>
+                                    <td class="text-right">${{item.valor | number:0}}</td>
+                                    <td class="text-right">${{item.valor_venta | number:0}}</td>
+                                    <td class="text-right">${{item.valor_unidad | number:0}}</td>
+                                    <td class="text-right">${{(item.Unidad * item.valor + item.stock * item.valor_unidad) | number:0}}</td>
+                                </tr>
+                                <tr ng-if="filterInventarioGeneral.length == 0">
+                                    <td colspan="8" class="text-center">No hay datos disponibles</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-info">
+                                    <th colspan="8" class="text-right"></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="text-center">
+                        <p>Mostrando {{filterInventarioGeneral.length > 0 ? ((pageInventarioGeneral-1)*itemsPorPagina + 1) : 0}} a {{(pageInventarioGeneral*itemsPorPagina) > filterInventarioGeneral.length ? filterInventarioGeneral.length : (pageInventarioGeneral*itemsPorPagina)}} de {{filterInventarioGeneral.length}} registros</p>
                     </div>
                 </div>
             </div>

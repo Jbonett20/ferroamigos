@@ -7256,6 +7256,73 @@ $scope.ajusteInventario= function(elEvento,Unidad,stock,id_inventario,fraccion){
 
 	$scope.listadotodos_Inventario();
 	
+	// =============================== INVENTARIO GENERAL POR PRODUCTOS ==========================
+	
+	// Inicializar variables
+	$scope.inventarioGeneralList = [];
+	$scope.pageInventarioGeneral = 1;
+	$scope.itemsPorPagina = 10;
+	$scope.filtroInventarioGeneral = '';
+	
+	// Cargar inventario general
+	$scope.cargarInventarioGeneral = function() {
+		$http.get('app/operaciones/inventario_general.php?operacion=listar')
+		.success(function(datos) {
+			if (datos.error) {
+				new PNotify({
+					title: 'Error!',
+					text: datos.error,
+					type: 'error',
+					styling: 'bootstrap3'
+				});
+			} else {
+				$scope.inventarioGeneralList = datos;
+				$scope.pageInventarioGeneral = 1;
+			}
+		})
+		.error(function(datos, status) {
+			new PNotify({
+				title: 'Error!',
+				text: 'Error al cargar el inventario general',
+				type: 'error',
+				styling: 'bootstrap3'
+			});
+		});
+	};
+	
+	// Cambiar items por página
+	$scope.cambiarItemsPorPagina = function() {
+		$scope.pageInventarioGeneral = 1;
+	};
+	
+	// Calcular total del inventario
+	$scope.calcularTotalInventario = function() {
+		if (!$scope.filterInventarioGeneral || $scope.filterInventarioGeneral.length === 0) {
+			return 0;
+		}
+		var total = 0;
+		for (var i = 0; i < $scope.filterInventarioGeneral.length; i++) {
+			var item = $scope.filterInventarioGeneral[i];
+			total += (item.Unidad * item.valor) + (item.stock * item.valor_unidad);
+		}
+		return total;
+	};
+	
+	// Exportar a Excel
+	$scope.exportarExcel = function() {
+		window.open('app/operaciones/inventario_general.php?operacion=exportar', '_blank');
+	};
+	
+	// Cargar paginación
+	$scope.cargarPaginaInventarioGeneral = function() {
+		// Esta función se llama automáticamente cuando cambia la página
+	};
+	
+	// Cargar datos al iniciar
+	$scope.cargarInventarioGeneral();
+	
+	// =============================== FIN INVENTARIO GENERAL ==========================
+	
 $scope.listadotodos_IngresosFacturaAdd  = function ()
 	{
 		// console.log(insertIngresos);

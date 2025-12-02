@@ -92,7 +92,7 @@ app.config(function($routeProvider){
             controller : 'ventas'
         });
     
-    $routeProvider.otherwise({redirectTo: '/home'});
+    $routeProvider.otherwise({redirectTo: '/login'});
 });
 
 app.run(function($rootScope, $location, loginService){
